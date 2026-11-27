@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Saffron &amp; Stone – Hotel &amp; Restaurant (Demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#faf5ec;--bg2:#f1e8d8;--surface:#fffdf8;--text:#2a1c12;--muted:#7a6552;--gold:#b8862b;--gold2:#e0a93f;--red:#a3361f;--line:#e3d5bd;--glass:rgba(250,245,236,.75);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110c08;--bg2:#1a120c;--surface:#1f1610;--text:#f6ead6;--muted:#b39c80;--gold:#e0a93f;--gold2:#f6cf7a;--red:#d9553a;--line:#33261a;--glass:rgba(17,12,8,.75)}}
+:root[data-theme="dark"]{--bg:#110c08;--bg2:#1a120c;--surface:#1f1610;--text:#f6ead6;--muted:#b39c80;--gold:#e0a93f;--gold2:#f6cf7a;--red:#d9553a;--line:#33261a;--glass:rgba(17,12,8,.75)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,.serif{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.gold{background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--red));transform-origin:0 50%;transform:scaleX(0);z-index:120}
+/* loader */
+.ld{position:fixed;inset:0;z-index:200;background:#110c08;color:#f6cf7a;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+.ld.go{transform:translateY(-100%)}
+.ld h2{font-size:clamp(2rem,8vw,3.4rem);letter-spacing:.04em;display:flex;overflow:hidden}
+.ld h2 span{display:inline-block;transform:translateY(110%);animation:up .7s cubic-bezier(.2,.9,.2,1) forwards}
+.ld small{letter-spacing:.4em;font-size:11px;opacity:0;animation:fi 1s .9s forwards;color:#b39c80}
+.ld i{width:140px;height:2px;background:#33261a;position:relative;overflow:hidden}
+.ld i::after{content:'';position:absolute;inset:0;background:#e0a93f;transform:translateX(-100%);animation:ldb 1.6s ease-in-out forwards}
+@keyframes up{to{transform:none}}@keyframes fi{to{opacity:1}}@keyframes ldb{to{transform:none}}
+canvas#em{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:calc(14px + env(safe-area-inset-top,0px)) 22px 14px;transition:background .3s,box-shadow .3s}
+nav.s{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nv{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{font:700 21px 'Playfair Display',serif}.logo b{color:var(--gold)}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}.links a:hover{color:var(--gold)}
+@media(max-width:760px){.links{display:none}}
+/* CTA */
+.ctaw{position:relative;display:inline-block;border-radius:999px;transition:transform .2s ease-out}
+.ctaw::after{content:'';position:absolute;inset:0;border-radius:999px;border:2px solid var(--gold);animation:ring 2.2s ease-out infinite;pointer-events:none}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border:0;border-radius:999px;color:#1a0f06;font:600 16px 'Inter',sans-serif;cursor:pointer;overflow:hidden;background:linear-gradient(120deg,var(--gold),var(--gold2),var(--gold));background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 12px 34px rgba(224,169,63,.35)}
+.cta::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.cta .ar{display:inline-flex;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.15);align-items:center;justify-content:center;transition:transform .3s}
+.cta:hover .ar{transform:translateX(5px)}.cta.sm{padding:10px 20px;font-size:14px}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35);opacity:0}}@keyframes rp{to{transform:scale(4);opacity:0}}
+.ghost{display:inline-flex;padding:15px 26px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;transition:.2s}.ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding:110px 0 50px}
+@media(max-width:880px){.hero{grid-template-columns:1fr;text-align:center;padding-top:100px}.hero .row{justify-content:center}.hero .lead{margin-inline:auto}}
+.eyebrow{letter-spacing:.35em;font-size:12px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7.5vw,5rem);line-height:1.04;margin:16px 0;letter-spacing:-.01em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(50px) rotate(5deg);animation:wd .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wd{to{opacity:1;transform:none}}
+.lead{color:var(--muted);font-size:18px;max-width:470px}.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.plate{position:relative;width:min(400px,86vw);aspect-ratio:1;margin:auto}
+.pl{position:absolute;border-radius:50%}
+.p1{inset:0;border:1px dashed var(--gold);animation:spin 40s linear infinite}
+.p2{inset:9%;background:radial-gradient(circle at 35% 30%,var(--surface),var(--bg2));border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.25),inset 0 0 40px rgba(224,169,63,.18)}
+.p3{inset:24%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:clamp(70px,16vw,110px);animation:bob 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.o{position:absolute;top:50%;left:50%;width:0;height:0;animation:orb 22s linear infinite}
+.o span{position:absolute;transform:translate(-50%,-50%);font-size:30px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+@keyframes orb{from{transform:rotate(var(--s)) translateX(var(--r))}to{transform:rotate(calc(var(--s) + 360deg)) translateX(var(--r))}}
+.o span{animation:cnt 22s linear infinite}
+@keyframes cnt{from{rotate:calc(-1*var(--s))}to{rotate:calc(-1*var(--s) - 360deg)}}
+.badge{position:absolute;right:-4%;bottom:2%;width:110px;height:110px;border-radius:50%;background:var(--gold);color:#1a0f06;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.badge svg{position:absolute;inset:0;animation:spin 16s linear infinite}.badge b{font:700 22px 'Playfair Display',serif}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--bg2)}
+.mt{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite;font:italic 500 clamp(1.4rem,4vw,2.2rem) 'Playfair Display',serif;color:var(--gold);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:90px 0}
+h2{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.1;margin:10px 0 14px}
+.sub{color:var(--muted);max-width:520px;margin-bottom:34px}
+.wr{font:500 clamp(1.5rem,4.2vw,2.6rem)/1.35 'Playfair Display',serif;max-width:900px}
+.wr span{opacity:.18;transition:opacity .3s}.wr span.on{opacity:1}
+/* menu */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.tab{padding:10px 22px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);font:500 14px 'Inter',sans-serif;cursor:pointer;transition:.25s}
+.tab.on{background:var(--gold);color:#1a0f06;border-color:var(--gold)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.dish{display:flex;gap:16px;align-items:center;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:20px;transition:transform .3s,border-color .3s;animation:dn .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d)}
+.dish:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--gold)}
+@keyframes dn{from{opacity:0;transform:translateY(26px)}}
+.dish i{font-style:normal;font-size:40px;width:70px;height:70px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex:none;transition:transform .4s}
+.dish:hover i{transform:rotate(20deg) scale(1.15)}
+.dish h3{font-size:19px}.dish p{font-size:13px;color:var(--muted)}.dish b{margin-left:auto;color:var(--gold);font:600 18px 'Playfair Display',serif}
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;perspective:900px}
+.room{position:relative;border-radius:26px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .15s ease-out;transform-style:preserve-3d}
+.rv2{height:190px;display:flex;align-items:center;justify-content:center;font-size:70px;position:relative;overflow:hidden}
+.rv2::before{content:'';position:absolute;inset:-30%;background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c1));animation:spin 14s linear infinite;opacity:.85}
+.rv2 span{position:relative;animation:bob 4s ease-in-out infinite}
+.rb{padding:22px}.rb h3{font-size:22px}.rb p{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.rb div{display:flex;justify-content:space-between;align-items:center}.rb b{font:600 20px 'Playfair Display',serif;color:var(--gold)}.rb small{color:var(--muted);font-weight:400;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;text-align:center}
+.stat b{font:500 clamp(2.4rem,6vw,3.6rem)/1 'Playfair Display',serif;display:block}.stat span{color:var(--muted);font-size:14px}
+.tq{position:relative;min-height:150px;text-align:center;max-width:720px;margin:0 auto}
+.tq blockquote{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:.8s;font:italic 500 clamp(1.3rem,3.5vw,1.9rem)/1.4 'Playfair Display',serif}
+.tq blockquote.on{opacity:1;transform:none}.tq cite{display:block;margin-top:14px;font:400 14px 'Inter',sans-serif;color:var(--gold);font-style:normal}
+.band{border-radius:32px;padding:64px 24px;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(224,169,63,.25),transparent 60%),var(--bg2);border:1px solid var(--line)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:40px;color:var(--muted);font-size:15px}.info h4{font:500 18px 'Playfair Display',serif;color:var(--text);margin-bottom:4px}
+footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:13px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
+/* modal */
+.md{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,5,3,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}.md.open{opacity:1;pointer-events:auto}
+.bx{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;position:relative;transform:translateY(30px) scale(.94);transition:transform .4s cubic-bezier(.2,.9,.2,1)}.md.open .bx{transform:none}
+.bx h3{font-size:26px}.bx p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.bx input,.bx select{width:100%;padding:13px 14px;margin-bottom:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:15px 'Inter',sans-serif}.bx input:focus,.bx select:focus{outline:2px solid var(--gold);border-color:transparent}
+.bx .cta{width:100%;justify-content:center;margin-top:6px}.x{position:absolute;top:14px;right:18px;background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
+.ok{display:none;text-align:center;padding:10px 0}.ok.show{display:block}
+.ck{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.ck svg{width:38px;height:38px;stroke:#1a0f06;stroke-width:3.5;fill:none;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .5s .3s forwards}
+@keyframes pop{from{transform:scale(0)}}@keyframes dr{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv,h1 .w{opacity:1;transform:none}.ld{display:none}}
+</style>
+</head>
+<body>
+<div class="ld" id="ld"><h2 id="lt"></h2><i></i><small>HOTEL · RESTAURANT</small></div>
+<div class="bar"></div>
+<canvas id="em"></canvas>
+<nav id="nav"><div class="nv"><div class="logo">Saffron <b>&amp;</b> Stone</div>
+<div class="links"><a href="#menu">Menu</a><a href="#rooms">Rooms</a><a href="#story">Story</a><a href="#book">Contact</a></div>
+<span class="ctaw mag"><button class="cta sm" data-book>Reserve</button></span></div></nav>
+
+<div class="wrap hero">
+  <div>
+    <div class="eyebrow">Fine dining · Luxury stay</div>
+    <h1 id="h1">Taste the art of <em class="gold">fine dining.</em></h1>
+    <p class="lead">Flame-kissed flavours, candlelit evenings and suites made for slow mornings. Welcome to Saffron &amp; Stone.</p>
+    <div class="row"><span class="ctaw mag"><button class="cta" data-book>Reserve a Table <span class="ar">→</span></button></span><a class="ghost" href="#menu">View Menu</a></div>
+  </div>
+  <div class="plate">
+    <div class="pl p1"></div><div class="pl p2"></div><div class="pl p3">🍛</div>
+    <div class="o" style="--s:0deg;--r:calc(min(200px,43vw))"><span>🌶️</span></div>
+    <div class="o" style="--s:120deg;--r:calc(min(200px,43vw))"><span>🌿</span></div>
+    <div class="o" style="--s:240deg;--r:calc(min(200px,43vw))"><span>🍋</span></div>
+    <div class="badge"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs><text font-size="9.5" font-weight="600" letter-spacing="2.2" fill="#1a0f06"><textPath href="#c">★ FIVE STAR ★ AWARD WINNING</textPath></text></svg><b>5★</b></div>
+  </div>
+</div>
+
+<div class="mq"><div class="mt" id="mt"></div></div>
+
+<div class="wrap">
+  <section id="story"><div class="eyebrow rv">Our story</div>
+    <p class="wr" id="wr">Born from a love of fire and spice, Saffron &amp; Stone brings recipes from three generations to your table, and a quiet, beautiful place to rest your head afterwards.</p></section>
+
+  <section id="menu"><div class="eyebrow rv">The menu</div><h2 class="rv">Dishes worth <span class="gold">travelling for</span></h2>
+    <div class="tabs rv" id="tabs"></div><div class="menu" id="menu-g"></div></section>
+
+  <section id="rooms"><div class="eyebrow rv">Stay with us</div><h2 class="rv">Rooms that feel like <span class="gold">poetry</span></h2>
+    <p class="sub rv">Wake up above the city. Breakfast is on us.</p>
+    <div class="rooms">
+      <div class="room rv" style="--c1:#e0a93f;--c2:#a3361f"><div class="rv2"><span>🛏️</span></div><div class="rb"><h3>Classic Room</h3><p>King bed · City view · Rain shower</p><div><b>₹4,500 <small>/ night</small></b><button class="cta sm" data-book>Book</button></div></div></div>
+      <div class="room rv" style="--c1:#6b8e5a;--c2:#e0a93f"><div class="rv2"><span>🛋️</span></div><div class="rb"><h3>Deluxe Suite</h3><p>Lounge · Private balcony · Bathtub</p><div><b>₹7,800 <small>/ night</small></b><button class="cta sm" data-book>Book</button></div></div></div>
+      <div class="room rv" style="--c1:#a3361f;--c2:#3a2a6b"><div class="rv2"><span>👑</span></div><div class="rb"><h3>Royal Penthouse</h3><p>Rooftop deck · Butler · Dining room</p><div><b>₹15,000 <small>/ night</small></b><button class="cta sm" data-book>Book</button></div></div></div>
+    </div></section>
+
+  <section><div class="stats">
+    <div class="stat rv"><b class="gold">15+</b><span>Years of flavour</span></div>
+    <div class="stat rv"><b class="gold">120</b><span>Signature dishes</span></div>
+    <div class="stat rv"><b class="gold">40</b><span>Luxury rooms</span></div>
+    <div class="stat rv"><b class="gold">4.9</b><span>Guest rating</span></div></div></section>
+
+  <section><div class="tq" id="tq">
+    <blockquote class="on">“The best dinner of our lives, and the suite was unreal.”<cite>— Aarav &amp; Meera, Mumbai</cite></blockquote>
+    <blockquote>“Every dish felt like a story. We came for one night and stayed three.”<cite>— Sophie L., London</cite></blockquote>
+    <blockquote>“Warm service, stunning rooms. Our anniversary was perfect.”<cite>— Rohan K., Delhi</cite></blockquote></div></section>
+
+  <section id="book"><div class="band rv"><div class="eyebrow">Reservations</div><h2>Your table is <span class="gold">waiting.</span></h2>
+    <p class="sub" style="margin:0 auto 26px">Book a table or a suite in under a minute.</p>
+    <span class="ctaw mag"><button class="cta" data-book>Reserve Now <span class="ar">→</span></button></span></div>
+    <div class="info"><div class="rv"><h4>📍 Find us</h4>Your address here</div><div class="rv"><h4>🕐 Open</h4>Lunch 12–3 · Dinner 7–11 PM</div><div class="rv"><h4>📞 Call</h4>+00 00000 00000</div></div></section>
+  <footer>Demo website · Designed by Vishnu</footer>
+</div>
+
+<div class="md" id="md"><div class="bx"><button class="x" id="cl" aria-label="Close">×</button>
+  <form id="fm"><h3>Reserve with us</h3><p>We’ll confirm shortly on WhatsApp.</p>
+    <input required placeholder="Your name" /><input required type="tel" placeholder="Phone number" />
+    <select><option>Table for 2</option><option>Table for 4</option><option>Table for 6+</option><option>Hotel room</option></select>
+    <input required type="date" id="dt" /><button class="cta" type="submit">Confirm <span class="ar">→</span></button></form>
+  <div class="ok" id="ok"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Reserved! 🥂</h3><p>Thank you. We’ll message you to confirm.</p></div></div></div>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function $(s){return document.querySelector(s)}function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+/* loader */
+var lt=$('#lt');'SAFFRON & STONE'.split('').forEach(function(c,i){var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;s.style.animationDelay=i*0.05+'s';lt.appendChild(s)});
+setTimeout(function(){$('#ld').classList.add('go')},rm?0:2000);
+/* headline */
+var h=$('#h1'),out='',i=0;
+(function walk(n){Array.prototype.slice.call(n.childNodes).forEach(function(c){
+ if(c.nodeType===3){c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){out+=' ';return}out+='<span class="w" style="animation-delay:'+(2+i++*0.1)+'s">'+t+'</span>'})}
+ else{var inner=out;out='';walk(c);var g=out;out=inner+'<em class="gold">'+g+'</em>'}})})(h);
+h.innerHTML=out;
+/* marquee */
+var m=['Fine Dining','✦','Luxury Rooms','✦','Rooftop Bar','✦','Private Events','✦','Chef’s Table','✦'];
+$('#mt').innerHTML=m.concat(m,m,m).map(function(t){return '<span>'+t+'</span>'}).join('');
+/* menu */
+var D={Starters:[['🥟','Truffle Samosa','Spiced potato, truffle oil',320],['🍤','Tandoori Prawns','Charred, saffron butter',620],['🥗','Burrata Chaat','Pomegranate, mint',450]],
+Mains:[['🍛','Saffron Butter Chicken','Slow-cooked, smoked tomato',680],['🥘','Lamb Rogan Josh','Kashmiri chilli, 8-hour braise',820],['🍝','Wild Mushroom Risotto','Parmesan, thyme',590]],
+Desserts:[['🍮','Saffron Kulfi','Pistachio, rose',280],['🍫','Molten Chocolate','Salted caramel',340],['🥭','Mango Panna Cotta','Passionfruit',300]],
+Drinks:[['🍹','Spiced Mojito','Basil, chilli, lime',360],['🍷','Reserve Red','By the glass',540],['☕','Masala Cold Brew','Cardamom, jaggery',220]]};
+var tabs=$('#tabs'),mg=$('#menu-g');
+function show(k){$$('.tab').forEach(function(b){b.classList.toggle('on',b.textContent===k)});
+ mg.innerHTML=D[k].map(function(d,i){return '<div class="dish" style="--d:'+i*0.1+'s"><i>'+d[0]+'</i><div><h3>'+d[1]+'</h3><p>'+d[2]+'</p></div><b>₹'+d[3]+'</b></div>'}).join('')}
+Object.keys(D).forEach(function(k){var b=document.createElement('button');b.className='tab';b.textContent=k;b.onclick=function(){show(k)};tabs.appendChild(b)});show('Starters');
+/* reveal + counters */
+$$('.rooms,.stats,.info').forEach(function(g){Array.prototype.slice.call(g.children).forEach(function(c,k){c.style.setProperty('--d',k*0.12+'s')})});
+function count(b){if(rm)return;var t=b.textContent,mm=t.match(/[\d.,]+/);if(!mm)return;var n=parseFloat(mm[0]),dec=(mm[0].split('.')[1]||'').length,pre=t.slice(0,mm.index),suf=t.slice(mm.index+mm[0].length),st=null;
+ function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1500,1),v=n*(1-Math.pow(1-p,3));b.textContent=pre+v.toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('stat'))count(e.target.querySelector('b'));io.unobserve(e.target)}})},{threshold:.15});
+$$('.rv').forEach(function(el){io.observe(el)});
+/* scroll words */
+var wr=$('#wr'),ws=wr.textContent.split(' ');wr.innerHTML=ws.map(function(w){return '<span>'+w+'</span>'}).join(' ');var sp=$$('#wr span');
+var bar=$('.bar'),nav=$('#nav');
+function sc(){var d=document.documentElement,mx=d.scrollHeight-d.clientHeight,y=window.scrollY,vh=innerHeight;
+ bar.style.transform='scaleX('+(mx>0?y/mx:0)+')';nav.classList.toggle('s',y>30);
+ var r=wr.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*0.85-r.top)/(r.height+vh*0.35)));
+ var n=Math.round(p*sp.length);sp.forEach(function(s,k){s.classList.toggle('on',k<n)})}
+addEventListener('scroll',sc,{passive:true});sc();
+/* testimonials */
+var q=$$('#tq blockquote'),qi=0;setInterval(function(){q[qi].classList.remove('on');qi=(qi+1)%q.length;q[qi].classList.add('on')},4200);
+/* magnetic + tilt */
+if(!rm&&matchMedia('(hover:hover)').matches){$$('.mag').forEach(function(el){el.addEventListener('mousemove',function(e){var r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.22)+'px,'+((e.clientY-r.top-r.height/2)*.3)+'px)'});el.addEventListener('mouseleave',function(){el.style.transform=''})});
+ $$('.room').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform='rotateX('+((.5-y)*8)+'deg) rotateY('+((x-.5)*8)+'deg)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+/* ripple */
+document.addEventListener('click',function(e){var b=e.target.closest('.cta');if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),p=document.createElement('span');p.className='rip';p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(p);setTimeout(function(){p.remove()},650)});
+/* modal */
+var md=$('#md'),fm=$('#fm'),ok=$('#ok'),t=new Date();$('#dt').min=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+function open(){fm.style.display='';ok.classList.remove('show');fm.reset();md.classList.add('open')}function close(){md.classList.remove('open')}
+$$('[data-book]').forEach(function(b){b.addEventListener('click',open)});$('#cl').onclick=close;md.onclick=function(e){if(e.target===md)close()};
+addEventListener('keydown',function(e){if(e.key==='Escape')close()});fm.addEventListener('submit',function(e){e.preventDefault();fm.style.display='none';ok.classList.add('show')});
+/* embers */
+if(!rm){var cv=$('#em'),cx=cv.getContext('2d'),W,H,P=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+ for(var k=0;k<46;k++)P.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*2.2+.6,v:Math.random()*.5+.2,a:Math.random()*6.28});
+ (function lp(){cx.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.4;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+ cx.beginPath();cx.arc(p.x%W,p.y,p.r,0,6.28);cx.fillStyle='rgba(224,169,63,'+(.25+Math.sin(p.a)*.2)+')';cx.fill()});requestAnimationFrame(lp)})()}
+})();
+</script>
+</body>
+</html>
